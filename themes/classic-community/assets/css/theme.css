@@ -1,0 +1,48 @@
+:root {
+    --font-sans: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+    --font-display: Georgia, "Times New Roman", serif;
+    --primary: #1f5fa8;
+    --primary-hover: #174a85;
+    --primary-soft: #e8f1fb;
+    --bg: #eef2f5;
+    --surface: #ffffff;
+    --surface-2: #f6f8fa;
+    --surface-3: #edf1f5;
+    --text: #1e2a38;
+    --text-soft: #33455a;
+    --muted: #61758c;
+    --border: #cdd8e3;
+    --border-strong: #b3c2d1;
+    --radius: 4px;
+    --radius-sm: 3px;
+    --radius-lg: 6px;
+    --shadow-sm: 0 1px 2px rgba(30, 42, 56, .08);
+    --shadow: 0 4px 12px rgba(30, 42, 56, .12);
+    --shadow-lg: 0 12px 32px rgba(30, 42, 56, .2);
+}
+
+[data-theme="dark"] {
+    --bg: #141a22;
+    --bg-soft: #18202a;
+    --surface: #1d2632;
+    --surface-2: #222d3b;
+    --surface-3: #283546;
+    --text: #e3e9f0;
+    --text-soft: #c3cedb;
+    --muted: #93a3b5;
+    --border: #2e3c4e;
+    --border-strong: #3d4f65;
+    --primary: #7fb3ee;
+    --primary-hover: #a3c8f5;
+    --primary-soft: #1d3category;
+    --primary-soft: #1f3350;
+    --primary-contrast: #0d1117;
+    color-scheme: dark;
+}
+
+.brand-mark { background: linear-gradient(135deg, #1f5fa8, #3b82c4); border-radius: 3px; }
+.brand { font-family: var(--font-display); font-size: 1.25rem; }
+.forum-icon { border-radius: 3px; }
+.card, .forum-list, .topic-list, .site-header { border-radius: 4px; }
+.btn { border-radius: 3px; text-transform: uppercase; font-size: .82rem; letter-spacing: .03em; }
+.nav-link { border-radius: 2px; }

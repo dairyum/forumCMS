@@ -1,0 +1,67 @@
+:root {
+    --bg: #121214;
+    --bg-soft: #151518;
+    --surface: #18181c;
+    --surface-2: #1e1e23;
+    --surface-3: #26262c;
+    --text: #f4f4f5;
+    --text-soft: #d4d4d8;
+    --muted: #92929d;
+    --border: #27272d;
+    --border-strong: #35353e;
+    --primary: #8b5cf6;
+    --primary-hover: #7c3aed;
+    --primary-soft: rgba(139, 92, 246, .16);
+    --primary-contrast: #ffffff;
+    --success: #34d399;
+    --success-soft: rgba(16, 185, 129, .12);
+    --danger: #fb7185;
+    --danger-soft: rgba(244, 63, 94, .1);
+    --warning: #fbbf24;
+    --warning-soft: rgba(245, 158, 11, .1);
+    --info: #38bdf8;
+    --info-soft: rgba(56, 189, 248, .1);
+    --radius: 14px;
+    --radius-sm: 9px;
+    --radius-lg: 18px;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .35);
+    --shadow: 0 14px 34px -18px rgba(0, 0, 0, .7);
+    --shadow-lg: 0 30px 80px -30px rgba(0, 0, 0, .85);
+    color-scheme: dark;
+}
+
+[data-theme="light"] {
+    --bg: #f5f4f8;
+    --bg-soft: #eeecf4;
+    --surface: #ffffff;
+    --surface-2: #faf9fc;
+    --surface-3: #f0eef6;
+    --text: #17151d;
+    --text-soft: #3e3a49;
+    --muted: #6f6a7d;
+    --border: #e5e2ec;
+    --border-strong: #d4cfe0;
+    --primary: #7c3aed;
+    --primary-hover: #6d28d9;
+    --primary-soft: #f1eafe;
+    --primary-contrast: #ffffff;
+    color-scheme: light;
+}
+
+.brand-mark {
+    background: linear-gradient(145deg, #8b5cf6, #d946ef);
+    box-shadow: 0 8px 24px -10px rgba(139, 92, 246, .85);
+}
+.site-header {
+    background: color-mix(in srgb, var(--surface) 84%, transparent);
+}
+.forum-icon {
+    background: linear-gradient(135deg, #241f33, #312e81);
+    color: #c4b5fd;
+}
+[data-theme="light"] .brand-mark { background: linear-gradient(145deg, #7c3aed, #c026d3); }
+[data-theme="light"] .forum-icon { background: var(--primary-soft); color: var(--primary); }
+
+.btn { border-radius: 9px; }
+.badge-primary { background: var(--primary-soft); color: #c4b5fd; }
+[data-theme="light"] .badge-primary { color: #6d28d9; }

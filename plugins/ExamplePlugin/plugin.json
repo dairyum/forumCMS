@@ -1,0 +1,14 @@
+{
+    "id": "example-plugin",
+    "name": "Example Plugin",
+    "version": "1.0.0",
+    "author": "NexusForum",
+    "description": "Demonstrates the plugin contract: registers a theme.footer filter and a small settings entry.",
+    "requires": {
+        "php": ">=8.2",
+        "cms": ">=1.0.0"
+    },
+    "entry": "Plugin.php",
+    "dependencies": [],
+    "permissions": []
+}

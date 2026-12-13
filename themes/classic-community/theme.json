@@ -1,0 +1,9 @@
+{
+    "id": "classic-community",
+    "name": "Classic Community",
+    "version": "1.0.0",
+    "author": "NexusForum",
+    "description": "A traditional forum layout with serif headings and a familiar compact feel.",
+    "parent": null,
+    "default_mode": "light"
+}

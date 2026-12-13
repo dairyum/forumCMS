@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Vespera">
+  <defs>
+    <linearGradient id="v" x1="8" y1="8" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset=".55" stop-color="#c026d3"/>
+      <stop offset="1" stop-color="#f0abfc"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0b0b0f"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#v)" opacity=".14"/>
+  <ellipse cx="32" cy="33" rx="23" ry="11" transform="rotate(-24 32 33)" fill="none" stroke="url(#v)" stroke-width="1.8" opacity=".65"/>
+  <path d="M19 20 32 45 45 20" fill="none" stroke="url(#v)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="14" r="3.4" fill="#fff"/>
+  <circle cx="49" cy="14" r="6" fill="#f0abfc" opacity=".18"/>
+</svg>

@@ -1,0 +1,22 @@
+# NexusForum CMS - Apache front controller
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct access to sensitive extensions except public assets
+    RewriteRule ^(?:.*)\.(?:env|ini|log|sql|bak|lock|json|md|php~)$ - [F,L,NC]
+
+    # Route all non-file requests through the front controller
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

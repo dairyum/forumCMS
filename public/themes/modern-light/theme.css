@@ -1,0 +1,17 @@
+:root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-soft: #eef2ff;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-lg: 22px;
+}
+
+[data-theme="dark"] {
+    --primary: #8b8cf8;
+    --primary-hover: #a5a6ff;
+    --primary-soft: #23234d;
+}
+
+.brand-mark { background: linear-gradient(135deg, #4f46e5, #06b6d4); }
+.forum-icon { background: linear-gradient(135deg, var(--primary-soft), color-mix(in srgb, var(--primary-soft) 60%, #06b6d4 10%)); }

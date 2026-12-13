@@ -1,0 +1,396 @@
+openapi: 3.1.0
+info:
+  title: NexusForum CMS API
+  version: 1.0.0
+  description: |
+    Versioned JSON API for NexusForum CMS. Authentication uses bearer tokens obtained from
+    /auth/login. All permission checks from the core apply to API operations. Private forums,
+    topics, conversations, and staff-only data are never returned to unauthorized callers.
+  contact:
+    name: NexusForum maintainers
+servers:
+  - url: http://localhost:8081/api/v1
+    description: Local development
+  - url: https://forum.example.com/api/v1
+    description: Production example
+tags:
+  - name: Auth
+  - name: Forums
+  - name: Topics
+  - name: Posts
+  - name: Community
+security:
+  - bearerAuth: []
+paths:
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Login and obtain a bearer token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [login, password]
+              properties:
+                login:
+                  type: string
+                  description: Email or username
+                password:
+                  type: string
+                device_name:
+                  type: string
+      responses:
+        '200':
+          description: Authenticated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                  token_type:
+                    type: string
+                    examples: [Bearer]
+                  user:
+                    $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: Register a new account
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, email, password]
+              properties:
+                username:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  minLength: 10
+      responses:
+        '201':
+          description: Registered (token may be null when approval/verification is required)
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /categories:
+    get:
+      tags: [Forums]
+      summary: List visible categories and forums
+      security: []
+      responses:
+        '200':
+          description: Categories
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Category'
+  /forums:
+    get:
+      tags: [Forums]
+      summary: List visible forums
+      security: []
+      responses:
+        '200':
+          description: Forums
+  /topics:
+    get:
+      tags: [Topics]
+      summary: List public topics or search by q
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+        - name: q
+          in: query
+          schema: { type: string }
+        - name: forum_id
+          in: query
+          schema: { type: integer }
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [latest, replies, views, relevance]
+      responses:
+        '200':
+          description: Topic list
+    post:
+      tags: [Topics]
+      summary: Create a topic
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [forum_id, title, content]
+              properties:
+                forum_id: { type: integer }
+                title: { type: string, maxLength: 255 }
+                content: { type: string }
+                content_format:
+                  type: string
+                  enum: [html, markdown, bbcode]
+                tags:
+                  type: string
+      responses:
+        '201':
+          description: Topic created
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /topics/{id}:
+    get:
+      tags: [Topics]
+      summary: Topic with first page of posts
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200': { description: Topic }
+        '404': { description: Not found or not accessible }
+  /topics/{id}/posts:
+    get:
+      tags: [Posts]
+      summary: Paginated posts
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+      responses:
+        '200': { description: Posts }
+    post:
+      tags: [Posts]
+      summary: Reply to a topic
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content]
+              properties:
+                content: { type: string }
+                content_format:
+                  type: string
+                  enum: [html, markdown, bbcode]
+                parent_id: { type: integer }
+      responses:
+        '201': { description: Reply created }
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /posts/{id}:
+    get:
+      tags: [Posts]
+      summary: Fetch a post
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200': { description: Post }
+        '404': { description: Not found }
+  /posts/{id}/reactions:
+    post:
+      tags: [Posts]
+      summary: Toggle a reaction
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reaction:
+                  type: string
+                  examples: [like, love, useful]
+      responses:
+        '200':
+          description: Updated reaction state and counts
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /users/{id}:
+    get:
+      tags: [Community]
+      summary: Public profile
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200': { description: Profile }
+        '404': { description: Not found }
+  /search:
+    get:
+      tags: [Community]
+      summary: Search topics and users
+      security: []
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string, minLength: 2 }
+        - name: sort
+          in: query
+          schema: { type: string }
+        - name: tag
+          in: query
+          schema: { type: string }
+        - name: author
+          in: query
+          schema: { type: string }
+      responses:
+        '200': { description: Search results }
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /statistics:
+    get:
+      tags: [Community]
+      summary: Public community statistics
+      security: []
+      responses:
+        '200': { description: Statistics }
+  /notifications:
+    get:
+      tags: [Community]
+      summary: Current user notifications
+      responses:
+        '200': { description: Notifications }
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /notifications/{id}/read:
+    post:
+      tags: [Community]
+      summary: Mark a notification as read
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200': { description: Marked }
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: opaque (64 hex characters)
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer, minimum: 1 }
+    Page:
+      name: page
+      in: query
+      schema: { type: integer, minimum: 1, default: 1 }
+    PerPage:
+      name: per_page
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 50, default: 20 }
+  responses:
+    Unauthorized:
+      description: Missing or invalid token
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Forbidden:
+      description: Permission denied or private content
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    ValidationError:
+      description: Validation failed
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/Error'
+              - type: object
+                properties:
+                  errors:
+                    type: object
+                    additionalProperties:
+                      type: array
+                      items: { type: string }
+    TooManyRequests:
+      description: Rate limit exceeded
+      headers:
+        Retry-After:
+          schema: { type: integer }
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    User:
+      type: object
+      properties:
+        id: { type: integer }
+        username: { type: string }
+        display_name: { type: string, nullable: true }
+        email: { type: string, format: email }
+        avatar: { type: string }
+        reputation: { type: integer }
+        level: { type: integer }
+        created_at: { type: string }
+    Category:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        slug: { type: string }
+        description: { type: string, nullable: true }
+        forums:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: integer }
+              name: { type: string }
+              slug: { type: string }
+              description: { type: string, nullable: true }
+              topics_count: { type: integer }
+              posts_count: { type: integer }
+              is_private: { type: integer }
+    Error:
+      type: object
+      properties:
+        error: { type: string }
+        code: { type: string }
